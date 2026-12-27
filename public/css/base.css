@@ -1,0 +1,70 @@
+/*
+ * The visual idea is an OMR answer sheet: whatever the form prints is rose,
+ * whatever the student has filled in is ink blue. Keep to that and the pages agree.
+ */
+@font-face { font-family: "Fira Sans"; font-weight: 400; font-display: swap; src: url("/fonts/fira-sans-regular.woff") format("woff"); }
+@font-face { font-family: "Fira Sans"; font-weight: 500; font-display: swap; src: url("/fonts/fira-sans-medium.woff") format("woff"); }
+@font-face { font-family: "Fira Sans"; font-weight: 600; font-display: swap; src: url("/fonts/fira-sans-semibold.woff") format("woff"); }
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --tint: #fcf4f7;
+  --hover: #f8e9ef;
+  --rule: #edcfda;
+  --print: #c4527c;
+  --print-text: #a33a63;
+  --ink: #2a3f9d;
+  --ink-hover: #1f3081;
+  --ink-soft: #a9b3de;
+  --ink-wash: #edf0fb;
+  --on-ink: #ffffff;
+  --text: #20243a;
+  --muted: #5d6078;
+  --good: #1c7449;
+  --bad: #b3361b;
+  --good-wash: #e9f5ee;
+  --bad-wash: #fcece8;
+  --heat-0: #f7eaef; --heat-1: #c3cbec; --heat-2: #8c9ad6; --heat-3: #5669bb; --heat-4: #2a3f9d;
+  --shadow: 0 12px 40px rgb(32 36 58 / .22);
+  --control: 40px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  color-scheme: dark;
+  --paper: #161926; --tint: #1c2031; --hover: #282b40; --rule: #44364a; --print: #c66f92; --print-text: #eba3be;
+  --ink: #93a6f7; --ink-hover: #b0beff; --ink-soft: #4b598f; --ink-wash: #222945; --on-ink: #11152a;
+  --text: #e8e9f2; --muted: #a7aac1; --good: #6bc797; --bad: #f29077; --good-wash: #1b3029; --bad-wash: #3a2425;
+  --heat-0: #272a3d; --heat-1: #36426f; --heat-2: #50619f; --heat-3: #7183cc; --heat-4: #a3b3ff;
+  --shadow: 0 12px 40px rgb(0 0 0 / .55);
+} }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #161926; --tint: #1c2031; --hover: #282b40; --rule: #44364a; --print: #c66f92; --print-text: #eba3be;
+  --ink: #93a6f7; --ink-hover: #b0beff; --ink-soft: #4b598f; --ink-wash: #222945; --on-ink: #11152a;
+  --text: #e8e9f2; --muted: #a7aac1; --good: #6bc797; --bad: #f29077; --good-wash: #1b3029; --bad-wash: #3a2425;
+  --heat-0: #272a3d; --heat-1: #36426f; --heat-2: #50619f; --heat-3: #7183cc; --heat-4: #a3b3ff;
+  --shadow: 0 12px 40px rgb(0 0 0 / .55);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--text); font: 400 16px/1.5 "Fira Sans", system-ui, sans-serif; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, pre { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1 { font-size: 30px; line-height: 1.2; font-weight: 600; letter-spacing: -.012em; text-wrap: balance; }
+h2 { font-size: 19px; line-height: 1.3; font-weight: 600; }
+h3 { font-size: 16px; line-height: 1.4; font-weight: 600; }
+a { color: var(--ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--ink-hover); }
+button, input, select, textarea { font: inherit; color: inherit; }
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .9em; }
+svg { display: block; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
+[hidden] { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: fixed; top: -60px; left: 12px; z-index: 50; padding: 8px 14px; background: var(--ink); color: var(--on-ink); }
+.skip-link:focus { top: 12px; color: var(--on-ink); }
+.boot { padding: 40px; color: var(--muted); }
+.muted { color: var(--muted); }
+.small { font-size: 14px; }
+.number { font-variant-numeric: tabular-nums; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }

@@ -1,0 +1,42 @@
+export default {
+  oop: [
+    [1, 'Which principle is about keeping data private and exposing it through methods?', ['Encapsulation', 'Inheritance', 'Polymorphism', 'Recursion'], 'Encapsulation lets a class protect its own rules, because outside code cannot change its state directly.'],
+    [1, 'What is a constructor for?', ['Initialising a new object', 'Destroying an object', 'Copying a class', 'Hiding a method'], 'It runs when an object is created and puts it into a valid starting state.'],
+    [2, 'How does method overriding differ from method overloading?', ['Overriding redefines an inherited method; overloading reuses a name with different parameters', 'Overriding changes the parameters; overloading keeps them the same', 'Overriding happens at compile time; overloading happens at run time', 'There is no difference'], 'In languages such as Java, overloads are resolved at compile time and overrides at run time.'],
+    [2, 'In Java, how many classes can one class extend directly?', ['One', 'Two', 'Any number', 'None'], 'Java allows single inheritance of classes, but a class can implement many interfaces.'],
+    [3, 'A Square class extends Rectangle and changes setWidth so that it also sets the height. Which SOLID principle is most directly broken?', ['Liskov substitution', 'Interface segregation', 'Dependency inversion', 'Single responsibility'], 'Code that works for any Rectangle, such as setting the width and height separately, breaks when given a Square.'],
+    [3, 'What does the dependency inversion principle recommend?', ['High-level code should depend on abstractions, not on concrete classes', 'Child classes should create their parents', 'Every class should have one instance', 'Low-level classes should call high-level ones'], 'Depending on an interface lets you swap the implementation, for example for a test double.'],
+  ],
+  dbms: [
+    [1, 'What does a primary key guarantee?', ['Each row is identified uniquely and the key is not null', 'Rows are stored in alphabetical order', 'The table has no duplicate columns', 'Every query uses an index'], 'It combines uniqueness with not-null.'],
+    [1, 'What does the A in ACID stand for?', ['Atomicity', 'Availability', 'Authentication', 'Aggregation'], 'Atomicity means that either all of a transaction takes effect or none of it does.'],
+    [2, 'A table is in 2NF, and a non-key column depends on another non-key column. Which normal form does it break?', ['3NF', '1NF', '2NF', 'None'], 'That is a transitive dependency, which third normal form removes.'],
+    [2, 'What is the main cost of adding an index to a table?', ['Writes become slower and it takes more storage', 'Reads become slower', 'The table can no longer have duplicates', 'Joins stop working'], 'Each insert, update of an indexed column, or delete must also maintain the index.'],
+    [3, 'Transaction A runs the same range query twice, and the second run returns new rows that transaction B inserted and committed. What is this called?', ['Phantom read', 'Dirty read', 'Lost update', 'Deadlock'], 'A dirty read involves uncommitted data. A phantom is a new row that appears in a repeated range query.'],
+    [3, 'Why do databases usually use B+ trees rather than binary search trees for indexes on disk?', ['High fan-out keeps the tree shallow, so fewer pages are read', 'B+ trees need no balancing', 'Binary search trees cannot hold strings', 'B+ trees take O(1) time to search'], 'One node fills a disk page and has hundreds of children. The linked leaves also make range scans fast.'],
+  ],
+  sql: [
+    [1, 'Which clause filters groups after GROUP BY has been applied?', ['HAVING', 'WHERE', 'ORDER BY', 'LIMIT'], 'WHERE filters rows before grouping. HAVING filters the groups.'],
+    [1, 'Which join returns every row from the left table, even when there is no match on the right?', ['LEFT JOIN', 'INNER JOIN', 'RIGHT JOIN', 'CROSS JOIN'], 'The columns from the right table are NULL where there is no match.'],
+    [2, 'A table has 10 rows and 3 of them have a NULL email. What does COUNT(email) return?', ['7', '10', '3', 'NULL'], 'COUNT(column) skips NULLs. COUNT(*) would return 10.'],
+    [2, 'What does UNION do that UNION ALL does not?', ['Removes duplicate rows', 'Keeps duplicate rows', 'Guarantees sorted output', 'Joins tables side by side'], 'Removing duplicates costs extra work, so prefer UNION ALL when duplicates are impossible or wanted.'],
+    [3, 'Salaries are 90, 80, 80 and 70, ordered from high to low. What does DENSE_RANK() give the salary of 70?', ['3', '4', '2', '1'], 'DENSE_RANK leaves no gap after a tie, giving 1, 2, 2, 3. RANK would give 4.'],
+    [3, 'A subquery inside NOT IN returns a NULL among its values. What happens to the outer query?', ['It returns no rows', 'It ignores the NULL', 'It returns every row', 'It raises an error'], 'x NOT IN (…, NULL) can never be true, because comparing with NULL is unknown. NOT EXISTS avoids this.'],
+  ],
+  os: [
+    [1, 'What do threads of the same process share?', ['Heap memory', 'Stack', 'Registers', 'Program counter'], 'Each thread has its own stack, registers and program counter.'],
+    [1, 'What does the operating system save and restore when it switches the CPU from one process to another?', ['The process context, such as registers and program counter', 'The full contents of the disk', 'The source code of the process', 'Only the process name'], 'This is a context switch. The saved state is kept in the process control block.'],
+    [2, 'Three jobs arrive together with burst times 24, 3 and 3 and run first come, first served in that order. What is the average waiting time?', ['17', '10', '3', '30'], 'The waits are 0, 24 and 27, so the average is 51 ÷ 3 = 17. Running the short jobs first would give 3.'],
+    [2, 'Which of these is NOT one of the four conditions needed for deadlock?', ['Preemption', 'Mutual exclusion', 'Hold and wait', 'Circular wait'], 'The fourth condition is NO preemption: a resource cannot be taken away by force.'],
+    [3, "What is Belady's anomaly?", ['More page frames lead to more page faults under FIFO', 'A process waits forever for the CPU', 'Two threads update a variable at once', 'A page table grows larger than memory'], 'FIFO can evict useful pages. Stack algorithms such as LRU never show the anomaly.'],
+    [3, 'A system spends most of its time swapping pages instead of running processes. What is this called, and what helps?', ['Thrashing; run fewer processes at once', 'Starvation; raise every priority', 'Fragmentation; add more processes', 'Deadlock; shorten the time slice'], 'The combined working sets do not fit in memory. Fewer processes, or more memory, lets each keep its working set.'],
+  ],
+  networks: [
+    [1, 'Which protocol turns a name such as example.com into an IP address?', ['DNS', 'DHCP', 'FTP', 'ARP'], 'DHCP assigns addresses to machines, and ARP maps an IP address to a hardware address.'],
+    [1, 'Which transport protocol guarantees ordered, reliable delivery?', ['TCP', 'UDP', 'IP', 'ICMP'], 'TCP uses sequence numbers, acknowledgements and retransmission.'],
+    [2, 'What is the order of messages in the TCP three-way handshake?', ['SYN, SYN-ACK, ACK', 'ACK, SYN, SYN-ACK', 'SYN, ACK, SYN-ACK', 'SYN-ACK, SYN, ACK'], 'Both sides send and acknowledge an initial sequence number.'],
+    [2, 'How many usable host addresses does an ordinary /26 IPv4 subnet have?', ['62', '64', '30', '126'], '6 host bits give 64 addresses. The network and broadcast addresses are not usable for hosts.'],
+    [3, 'How do flow control and congestion control differ in TCP?', ['Flow control protects the receiver; congestion control protects the network', 'Flow control protects the network; congestion control protects the receiver', 'Flow control is used only by UDP', 'They are two names for the same mechanism'], 'The receiver advertises its window for flow control. The sender estimates a congestion window from loss and delay.'],
+    [3, 'Why does TLS use asymmetric cryptography only during the handshake?', ['Symmetric encryption is much faster for bulk data', 'Symmetric keys cannot be shared at all', 'Asymmetric cryptography cannot authenticate a server', 'Browsers do not support asymmetric keys'], 'The handshake authenticates the server and agrees on a shared key, which then encrypts the traffic.'],
+  ],
+};
