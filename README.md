@@ -12,11 +12,13 @@ Adaptive skill assessments, a study roadmap built around your gaps, and one plac
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2a3f9d)
 [![License: MIT](https://img.shields.io/badge/license-MIT-c4527c)](LICENSE)
 
-[Quick start](#quick-start) · [Features](#features) · [How it works](#how-it-works) · [Architecture](#architecture) · [Docs](#documentation)
+**[Live demo](https://placement-preparation-tracker-fueh.onrender.com)** · [Quick start](#quick-start) · [Features](#features) · [How it works](#how-it-works) · [Architecture](#architecture) · [Docs](#documentation)
 
 </div>
 
 ![Dashboard with readiness score, skill sheet, weekly tasks and upcoming interviews](docs/images/dashboard.png)
+
+> **Try it:** open the [live demo](https://placement-preparation-tracker-fueh.onrender.com) and choose **Explore with sample data**. It sleeps when idle, so the first visit can take about a minute. Accounts there are erased from time to time.
 
 ## Why
 
