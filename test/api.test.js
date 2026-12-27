@@ -166,6 +166,17 @@ test('sample accounts expire after a day', async () => {
   assert.equal(db.get('SELECT COUNT(*) AS n FROM users WHERE email = ?', user.email).n, 0);
 });
 
+test('the sign-in limit is per visitor when the host supplies their address', async () => {
+  const limited = createApp({ db, config: { ...config, signInLimit: 2, clientIpHeader: 'x-visitor' } });
+  await new Promise((resolve) => { limited.listen(0, '127.0.0.1', resolve); });
+  const attempt = async (visitor) => (await fetch(`http://127.0.0.1:${limited.address().port}/api/auth/login`, {
+    method: 'POST', headers: { 'content-type': 'application/json', 'x-visitor': visitor }, body: '{}',
+  })).status;
+  assert.deepEqual([await attempt('a'), await attempt('a'), await attempt('a'), await attempt('b')], [422, 422, 429, 422]);
+  limited.closeAllConnections();
+  limited.close();
+});
+
 test('static files: app shell for pages, 404 for missing files, no path traversal', async () => {
   const get = (url) => fetch(base + url);
   assert.match(await (await get('/skills/arrays')).text(), /<div id="app">/);

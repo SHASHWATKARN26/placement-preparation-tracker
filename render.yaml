@@ -1,0 +1,24 @@
+# Render blueprint: https://render.com/docs/blueprint-spec
+# The free plan has no disk, so the database is erased on every restart. For lasting
+# accounts, use a paid plan, add a disk mounted at /var/data, set DATABASE_PATH to
+# /var/data/tracker.db and remove DEMO_SERVER.
+services:
+  - type: web
+    name: placement-preparation-tracker
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm test
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: DEMO_SERVER
+        value: "true"
+      - key: CLIENT_IP_HEADER
+        value: cf-connecting-ip

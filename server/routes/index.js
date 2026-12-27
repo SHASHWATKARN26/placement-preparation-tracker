@@ -60,7 +60,7 @@ export function createApi({ db, config, services }) {
     categories: CATEGORIES,
     topics: TOPICS.map(({ id: topicId, name, category }) => ({ id: topicId, name, category })),
     roles: ROLES.map(({ id: roleId, name, weights }) => ({ id: roleId, name, topicIds: Object.keys(weights) })),
-    questionCount: QUESTIONS.length, sampleAccounts: config.sampleAccounts,
+    questionCount: QUESTIONS.length, sampleAccounts: config.sampleAccounts, demoServer: Boolean(config.demoServer),
   }), open);
 
   // Accounts

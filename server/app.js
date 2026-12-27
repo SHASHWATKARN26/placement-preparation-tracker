@@ -76,6 +76,7 @@ function rejectCrossSite(req) {
 }
 
 const clientAddress = (req, config) =>
+  (config.clientIpHeader && req.headers[config.clientIpHeader]) ||
   (config.trustProxy && req.headers['x-forwarded-for']?.split(',').at(-1).trim()) || req.socket.remoteAddress;
 
 function readCookie(req, name) {

@@ -49,6 +49,13 @@ docker run -p 3000:3000 -v tracker-data:/app/data placement-tracker
 </details>
 
 <details>
+<summary>Deploy to Render</summary>
+
+In the Render dashboard, choose **New > Blueprint** and select this repository. The settings are in [render.yaml](render.yaml). The free plan has no disk, so accounts are erased on every restart. The file explains how to keep them on a paid plan.
+
+</details>
+
+<details>
 <summary>Configuration</summary>
 
 Every setting is optional. Copy `.env.example` to `.env` and run `node --env-file=.env server/index.js`.
@@ -61,6 +68,8 @@ Every setting is optional. Copy `.env.example` to `.env` and run `node --env-fil
 | `NODE_ENV` | `development` | `production` marks cookies as Secure, which needs HTTPS |
 | `ENABLE_SAMPLE_ACCOUNTS` | `true` | Offer the sample account on the sign-in page |
 | `TRUST_PROXY` | `false` | Read the client address from your own reverse proxy |
+| `CLIENT_IP_HEADER` | none | Read the client address from a header your host sets |
+| `DEMO_SERVER` | `false` | Warn on the sign-up page that data is erased from time to time |
 
 </details>
 
@@ -164,7 +173,7 @@ docs/           Algorithms, architecture, API
 npm test
 ```
 
-31 tests cover the question bank, the engine and the API. One checks the roadmap's rules over 125 combinations of role, weeks and hours: no week goes over budget, and prerequisites always come first. Others check that users cannot reach each other's records and that answers never leak during a test.
+32 tests cover the question bank, the engine and the API. One checks the roadmap's rules over 125 combinations of role, weeks and hours: no week goes over budget, and prerequisites always come first. Others check that users cannot reach each other's records and that answers never leak during a test.
 
 ## Documentation
 

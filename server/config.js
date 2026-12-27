@@ -12,6 +12,8 @@ export function loadConfig(env = process.env) {
     production: env.NODE_ENV === 'production',
     sampleAccounts: env.ENABLE_SAMPLE_ACCOUNTS !== 'false',
     trustProxy: env.TRUST_PROXY === 'true',
+    clientIpHeader: env.CLIENT_IP_HEADER?.toLowerCase() || null,
+    demoServer: env.DEMO_SERVER === 'true',
     sessionDays: 14,
   };
 }

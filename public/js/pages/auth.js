@@ -39,6 +39,7 @@ export default function auth({ catalog, mode, signedIn }) {
     ${catalog.sampleAccounts && html`<div class="sample"><p>Want to look around first? Open an account filled with invented data.</p><button class="button quiet" id="sample">Explore with sample data</button></div>`}`;
   const register = html`<h1>Create your account</h1>
     <p>Your role, date and hours decide what the roadmap contains. You can change them later.</p>
+    ${catalog.demoServer && html`<p class="notice">This is a demo server. Accounts and data are erased from time to time.</p>`}
     <form><div class="form-grid">
       ${field('Name', html`<input name="name" autocomplete="name" maxlength="80">`)}
       ${field('College', html`<input name="college" autocomplete="organization" maxlength="120">`, { hint: 'Optional' })}
