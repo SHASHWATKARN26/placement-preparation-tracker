@@ -2,6 +2,8 @@
   "name": "placement-preparation-tracker",
   "version": "1.0.0",
   "description": "Adaptive skill assessment, personalised study roadmaps and placement tracking for engineering students.",
+  "homepage": "https://placement-preparation-tracker-fueh.onrender.com",
+  "repository": "github:SHASHWATKARN26/placement-preparation-tracker",
   "type": "module",
   "private": true,
   "license": "MIT",

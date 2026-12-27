@@ -7,12 +7,16 @@
 **Know where you stand before placement day.**<br>
 Adaptive skill assessments, a study roadmap built around your gaps, and one place to track every company.
 
+[![Open the live demo](https://img.shields.io/badge/Live_demo-Open_the_app-2a3f9d?style=for-the-badge&logo=render&logoColor=white)](https://placement-preparation-tracker-fueh.onrender.com)
+
+**https://placement-preparation-tracker-fueh.onrender.com**
+
 [![CI](https://github.com/SHASHWATKARN26/placement-preparation-tracker/actions/workflows/ci.yml/badge.svg)](https://github.com/SHASHWATKARN26/placement-preparation-tracker/actions/workflows/ci.yml)
 ![Node.js 22.13+](https://img.shields.io/badge/Node.js-22.13%2B-1c7449)
 ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2a3f9d)
 [![License: MIT](https://img.shields.io/badge/license-MIT-c4527c)](LICENSE)
 
-**[Live demo](https://placement-preparation-tracker-fueh.onrender.com)** · [Quick start](#quick-start) · [Features](#features) · [How it works](#how-it-works) · [Architecture](#architecture) · [Docs](#documentation)
+[Quick start](#quick-start) · [Features](#features) · [How it works](#how-it-works) · [Architecture](#architecture) · [Docs](#documentation)
 
 </div>
 
